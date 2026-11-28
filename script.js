@@ -70,13 +70,27 @@ function initNavbar() {
     link.addEventListener("click", () => navMenu.classList.remove("open"));
   });
 
-  const sections = document.querySelectorAll("main section[id], section[id].about-section, section[id].services-section");
+  const sections = document.querySelectorAll("header[id], main section[id], section[id].about-section, section[id].services-section");
   const navLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
   const updateActiveLink = () => {
-    const current = [...sections].reverse().find((section) => window.scrollY >= section.offsetTop - 150);
-    navLinks.forEach((link) => link.classList.toggle("active", current && link.getAttribute("href") === `#${current.id}`));
+    const scrollPosition = window.scrollY + document.querySelector(".navbar").offsetHeight + 24;
+    const current = [...sections].reduce((activeSection, section) => {
+      return section.offsetTop <= scrollPosition ? section : activeSection;
+    }, sections[0]);
+
+    navLinks.forEach((link) => link.classList.remove("active"));
+    if (current) {
+      const activeLink = document.querySelector(`.nav-menu a[href="#${current.id}"]`);
+      activeLink?.classList.add("active");
+    }
   };
   window.addEventListener("scroll", updateActiveLink, { passive: true });
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.forEach((navLink) => navLink.classList.remove("active"));
+      link.classList.add("active");
+    });
+  });
   updateActiveLink();
 }
 
