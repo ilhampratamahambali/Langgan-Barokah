@@ -935,3 +935,134 @@ body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+/* SUBMENU NAVIGASI LAYANAN */
+.nav-item-dropdown { position: relative; }
+.nav-submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -14px;
+  min-width: 190px;
+  padding: 8px;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(54, 12, 23, 0.12);
+}
+.nav-item-dropdown:hover .nav-submenu,
+.nav-item-dropdown:focus-within .nav-submenu { display: block; }
+.nav-submenu li { display: block; }
+.nav-submenu .nav-link {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.nav-submenu .nav-link:hover { background: var(--maroon-50); }
+.nav-submenu .nav-link::after { display: none; }
+
+@media (max-width: 880px) {
+  .nav-menu { gap: 14px; }
+  .nav-item-dropdown { width: 100%; }
+  .nav-submenu {
+    display: block;
+    position: static;
+    min-width: 0;
+    padding: 4px 0 0 12px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .nav-submenu .nav-link { padding: 6px 10px; }
+}
+/* KARTU KATALOG RESPONSIF */
+.services-grid,
+.paket-grid,
+.brosur-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+  align-items: stretch;
+}
+
+.service-card {
+  min-height: 0;
+  padding: 22px;
+  border: 1px solid var(--slate-200);
+  border-top: 4px solid var(--maroon-800);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(54, 12, 23, 0.055);
+}
+.service-card h3 { font-size: clamp(15px, 1.3vw, 17px); line-height: 1.4; }
+.service-card p { font-size: 13px; line-height: 1.7; }
+
+.paket-card,
+.brosur-card,
+.paket-uang-card {
+  min-width: 0;
+  border: 1px solid var(--slate-200);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(54, 12, 23, 0.055);
+}
+.paket-card { justify-content: flex-start; }
+.paket-img-wrap {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: #fff8fa;
+}
+.paket-img-wrap img { object-fit: contain; padding: 12px; }
+.paket-body { padding: 18px; }
+.paket-body h3 { font-size: 15px; line-height: 1.5; }
+.paket-body ul { font-size: 13px; line-height: 1.65; margin-bottom: 0; }
+
+.brosur-card { display: flex; flex-direction: column; }
+.brosur-card img {
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  padding: 10px;
+  background: #fff8fa;
+}
+.brosur-caption { flex: 1; padding: 14px 16px; }
+.brosur-caption h4 { font-size: 14px; line-height: 1.45; }
+.brosur-caption span { display: inline-block; margin-top: 3px; }
+.paket-uang-card { width: min(100%, 520px); }
+.paket-uang-card img { max-height: min(72vh, 680px); padding: 8px; }
+
+.paket-card:hover,
+.brosur-card:hover,
+.service-card:hover,
+.paket-uang-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(54, 12, 23, 0.11);
+  border-color: #edc7d0;
+}
+
+@media (max-width: 900px) {
+  .services-grid,
+  .paket-grid,
+  .brosur-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .services-grid,
+  .paket-grid,
+  .brosur-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .services-section { padding: 52px 0; }
+  .service-card { padding: 18px; }
+  .paket-img-wrap { aspect-ratio: 5 / 3; }
+  .paket-body { padding: 16px; }
+  .brosur-card { width: min(100%, 420px); margin-inline: auto; }
+  .brosur-card img { aspect-ratio: 4 / 5; }
+  .paket-uang-card { width: 100%; }
+  .card-box { border-radius: 15px; }
+}
+
+@media (hover: none) {
+  .paket-card:hover,
+  .brosur-card:hover,
+  .service-card:hover,
+  .paket-uang-card:hover { transform: none; }
+}
