@@ -1066,3 +1066,97 @@ body.modal-open { overflow: hidden; }
   .service-card:hover,
   .paket-uang-card:hover { transform: none; }
 }
+/* KARTU BROSUR SATUAN LEBIH RINGKAS */
+.brosur-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 240px)); justify-content: center; }
+.brosur-card { width: 100%; max-width: 240px; margin-inline: auto; }
+.brosur-card img { aspect-ratio: 3 / 4; padding: 8px; }
+.brosur-caption { padding: 11px 13px; }
+@media (max-width: 600px) {
+  .brosur-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .brosur-card { max-width: 210px; }
+  .brosur-card img { aspect-ratio: 4 / 5; }
+}
+@media (max-width: 380px) {
+  .brosur-grid { grid-template-columns: minmax(0, 1fr); }
+}
+/* ARAH VISUAL LANGGAN BAROKAH */
+:root {
+  --maroon-950: #351019;
+  --maroon-900: #581b2a;
+  --maroon-800: #763044;
+  --maroon-700: #91485b;
+  --maroon-100: #f4e8e9;
+  --maroon-50: #fbf7f4;
+  --slate-50: #faf9f7;
+}
+
+body { background: #faf9f7; color: #302a28; }
+.navbar { background: rgba(250, 249, 247, 0.97); box-shadow: 0 1px 0 rgba(53, 16, 25, 0.1); }
+.brand-icon { border-radius: 50%; border-color: #c6a66b; box-shadow: inset 0 0 0 2px rgba(255,255,255,.25); }
+.brand-text strong { letter-spacing: .06em; }
+.nav-menu { gap: clamp(14px, 2vw, 26px); }
+.nav-link { font-size: 13px; }
+.nav-link::after { bottom: -5px; }
+.nav-submenu { border-color: #e9ded9; box-shadow: 0 12px 28px rgba(53,16,25,.1); }
+
+.hero {
+  padding: clamp(58px, 7vw, 92px) 0;
+  background: linear-gradient(112deg, #351019 0%, #581b2a 72%, #6b2739 100%);
+}
+.hero-container { gap: clamp(34px, 6vw, 76px); }
+.hero h1 { font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.08; }
+.hero-desc { max-width: 610px; line-height: 1.85; color: #f0e3df; }
+.badge { background: transparent; border-color: rgba(224, 197, 145, .6); color: #f0d9a6; letter-spacing: .08em; }
+.highlight-text { color: #e5c98f; }
+.cover-pills { gap: 8px; }
+.pill-item { border-color: rgba(229,201,143,.28); background: rgba(255,255,255,.055); padding: 7px 11px; font-size: 12px; }
+.pill-item:hover { transform: none; background: rgba(255,255,255,.1); }
+.pill-icon { color: #581b2a; background: #e5c98f; }
+.hero-cover-card {
+  min-height: 330px;
+  border: 8px solid rgba(255,255,255,.72);
+  border-radius: 4px;
+  background: #f5eddf;
+  box-shadow: 0 22px 42px rgba(20,5,9,.2);
+}
+.cover-top-banner { background: #e5c98f; color: #351019; border-radius: 0; text-align: center; letter-spacing: .12em; }
+.big-lb { color: #581b2a; -webkit-text-stroke: 0; text-shadow: none; font-family: Georgia, serif; }
+.lb-ribbon { background: transparent; color: #581b2a; border-top: 1px solid #c9ad76; border-bottom: 1px solid #c9ad76; border-radius: 0; letter-spacing: .12em; }
+.btn-glass { border-radius: 4px; border-color: rgba(229,201,143,.7); }
+
+.about-section { background: #fff; padding: clamp(54px, 7vw, 88px) 0; }
+.about-grid { gap: clamp(28px, 5vw, 64px); }
+.about-image img { border-radius: 4px; box-shadow: 10px 10px 0 #f0e6dc; }
+.about-image:hover img { transform: none; box-shadow: 10px 10px 0 #f0e6dc; }
+.about-content h2 { font-size: clamp(1.55rem, 2.5vw, 2.2rem); line-height: 1.25; }
+.about-content p { line-height: 1.8; }
+.section-tag { color: #76552e; background: #f3ead9; border-radius: 2px; letter-spacing: .12em; }
+.section-center-header { max-width: 680px; margin: 0 auto 34px; }
+.section-center-header h2 { font-size: clamp(1.65rem, 2.5vw, 2.15rem); letter-spacing: -.025em; }
+.services-section { background: #f4f0e9; padding: clamp(52px, 6vw, 76px) 0; }
+.service-card { border-radius: 4px; border: 1px solid #e6ddd1; border-top: 0; border-left: 3px solid #b4945e; box-shadow: none; }
+.service-card:hover { transform: translateY(-2px); border-color: #d9c6a4; box-shadow: 0 8px 18px rgba(53,16,25,.06); }
+
+.section-block { scroll-margin-top: 88px; }
+.section-header { margin-bottom: 22px; }
+.section-header h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); letter-spacing: -.02em; }
+.section-header p { margin-top: 4px; font-size: 13.5px; line-height: 1.7; }
+.card-box { border-radius: 5px; border-color: #e9e1da; box-shadow: 0 8px 24px rgba(53,16,25,.035); }
+.paket-card, .brosur-card, .paket-uang-card { border-radius: 5px; box-shadow: 0 5px 16px rgba(53,16,25,.045); }
+.paket-card:hover, .brosur-card:hover, .paket-uang-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(53,16,25,.09); border-color: #d9c6a4; }
+.paket-img-wrap, .brosur-card img { background: #f6f1e9; }
+.paket-body h3, .brosur-caption h4 { color: #451622; }
+.brosur-caption { border-top-color: #eee5db; }
+.footer { background: #2c1018; }
+.footer-title { letter-spacing: .045em; }
+.footer-bottom { border-top-color: rgba(229,201,143,.22); }
+
+@media (max-width: 600px) {
+  .hero { padding: 54px 0 60px; }
+  .hero-cover-card { min-height: 260px; }
+  .about-section, .services-section { padding: 50px 0; }
+  .about-image { margin: 0 10px 8px 0; }
+  .about-image img { width: 100%; }
+  .card-box { padding: 16px; }
+  .section-header { margin-bottom: 16px; }
+}
