@@ -41,17 +41,17 @@ const paketAnak = [
 // 2. DAFTAR GAMBAR KATALOG SATUAN menggunakan aset yang tersedia di folder Img/
 const gambarBrosurSatuan = [
   {
-    judul: "Brosur Satuan — Halaman 1",
+    judul: "Paket Satuan — Halaman 1",
     keterangan: "",
     img: "Img/satuan1.jpeg"
   },
   {
-    judul: "Brosur Satuan — Halaman 2",
+    judul: "Paket Satuan — Halaman 2",
     keterangan: "",
     img: "Img/satuan2.jpeg"
   },
   {
-    judul: "Brosur Satuan — Halaman 3",
+    judul: "Paket Satuan — Halaman 3",
     keterangan: "",
     img: "Img/satuan3.jpeg"
   }
