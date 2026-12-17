@@ -1,42 +1,40 @@
-// GANTI NOMOR WHATSAPP ADMIN DI SINI (Format: 628xxx)
-const NOMOR_WA_ADMIN = "6281234567890";
-
 const getFallbackImg = (teks) =>
   `https://placehold.co/600x800/fdf2f5/541626?text=${encodeURIComponent(teks)}`;
 
-// 1. DATA PAKET SEMBAKO A, B, DAN C menggunakan aset yang tersedia di folder Img/
+// Data paket ditampilkan pada bagian katalog masing-masing.
 const paketSembako = [
   {
     id: "PKT-A",
     nama: "Paket Sembako SUPER Rp. 7.500 Sehari/330 Hari",
     img: "Img/Super.png",
-    isi: [
-    "Tersedia Paket Sembako Super A, B, C, D, dan E untuk kebutuhan Lebaran dan Hari Raya",
-    ]
+    isi: ["Tersedia Paket Sembako Super A, B, C, D, dan E untuk kebutuhan Lebaran dan Hari Raya"]
   },
   {
     id: "PKT-B",
-    nama: "Paket Sembako Rp. 5.000 Sehari/300 Hari",
+    nama: "Paket Sembako Rp. 5.000 Sehari/330 Hari",
     img: "Img/Sembako_5000.png",
-    isi: [
-      "Tersedia Paket Sembako A, B, C, D, E, dan G untuk kebutuhan Lebaran dan Hari Raya"
-    ]
+    isi: ["Tersedia Paket Sembako A, B, C, D, E, dan G untuk kebutuhan Lebaran dan Hari Raya"]
   },
   {
+    id: "PKT-E",
+    nama: "Paket E 5.000 SEHARI/280 HARI",
+    img: "Img/PaketE.png",
+    isi: ["Tersedia Paket Sembako A dan B untuk kebutuhan Lebaran dan Hari Raya"]
+  }
+];
+
+const paketAnak = [
+  {
     id: "PKT-C",
-    nama: "Paket Anak Rp. 3.000 Sehari/300 Hari",
+    nama: "Paket Anak Rp. 3.000 Sehari/330 Hari",
     img: "Img/Anak_3000.png",
-    isi: [
-      "Tersedia Paket Sembako Anak A, B, C, dan D untuk kebutuhan Lebaran dan Hari Raya"
-    ]
+    isi: ["Tersedia Paket Anak A, B, C, dan D untuk kebutuhan Lebaran dan Hari Raya"]
   },
-    {
+  {
     id: "PKT-D",
-    nama: "Paket Anak Rp. 2.000 Sehari/300 Hari",
+    nama: "Paket Anak Rp. 2.000 Sehari/330 Hari",
     img: "Img/Anak_2000.png",
-    isi: [
-      "Tersedia Paket Sembako Anak A, B, dan Cuntuk kebutuhan Lebaran dan Hari Raya"
-    ]
+    isi: ["Tersedia Paket Anak A, B, dan C untuk kebutuhan Lebaran dan Hari Raya"]
   }
 ];
 
@@ -45,17 +43,17 @@ const gambarBrosurSatuan = [
   {
     judul: "Brosur Satuan — Halaman 1",
     keterangan: "",
-    img: "Img/satuan1.png"
+    img: "Img/satuan1.jpeg"
   },
   {
     judul: "Brosur Satuan — Halaman 2",
     keterangan: "",
-    img: "Img/satuan2.png"
+    img: "Img/satuan2.jpeg"
   },
   {
     judul: "Brosur Satuan — Halaman 3",
     keterangan: "",
-    img: "Img/satuan3.png"
+    img: "Img/satuan3.jpeg"
   }
 ];
 
@@ -112,13 +110,13 @@ function initRevealAnimations() {
 }
 
 // Render Paket Sembako A, B, C
-function renderPaket() {
-  const listPaketEl = document.getElementById("list-paket");
-  listPaketEl.innerHTML = paketSembako.map((p) => {
+function renderDaftarPaket(elementId, daftarPaket) {
+  const listPaketEl = document.getElementById(elementId);
+  listPaketEl.innerHTML = daftarPaket.map((p) => {
     const fallback = getFallbackImg(p.nama);
     return `
       <div class="paket-card reveal-scale">
-        <div class="paket-img-wrap" onclick="bukaModal('${p.img}', '${p.nama}', 'Klik Kontak Kami untuk informasi lengkap', '${fallback}')">
+        <div class="paket-img-wrap" onclick="bukaModal('${p.img}', '${p.nama}', 'Klik gambar untuk memperbesar', '${fallback}')">
           <img src="${p.img}" alt="${p.nama}" onerror="this.onerror=null;this.src='${fallback}';" />
         </div>
         <div class="paket-body">
@@ -174,7 +172,8 @@ document.addEventListener("keydown", (event) => {
 
 document.addEventListener("DOMContentLoaded", () => {
   initNavbar();
-  renderPaket();
+  renderDaftarPaket("list-paket", paketSembako);
+  renderDaftarPaket("list-paket-anak", paketAnak);
   renderGaleriBrosur();
   initRevealAnimations();
 });
